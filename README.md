@@ -1,2 +1,2 @@
 # ChatApp
-Just a lil chat app.
+Just a lil chat app :3
