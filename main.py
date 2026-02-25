@@ -71,7 +71,23 @@ class MainScreen(QMainWindow):
         chat_widget.setLayout(chat_layout)
         chat_scroll_area.setWidget(chat_widget)
         chat_scroll_area.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
-        layout.addWidget(chat_scroll_area)
+
+
+
+        text_input_layout=QHBoxLayout()
+        text_input=QTextEdit()
+        text_input_send=QPushButton("Send Message!")
+        text_input.setMinimumSize(QSize(400,100))
+        text_input.setMaximumHeight(100)
+        text_input_layout.addWidget(text_input)
+        text_input_layout.addWidget(text_input_send)
+
+        middle_layout=QVBoxLayout()
+        middle_layout.addWidget(chat_scroll_area)
+        middle_layout.addLayout(text_input_layout)
+
+
+        layout.addLayout(middle_layout)
 
 
         # self.red_value_slider=QSlider(Qt.Orientation.Horizontal)
