@@ -70,6 +70,7 @@ class MainScreen(QMainWindow):
         chat_widget=QWidget()
         chat_widget.setLayout(chat_layout)
         chat_scroll_area.setWidget(chat_widget)
+        chat_scroll_area.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         layout.addWidget(chat_scroll_area)
 
 
