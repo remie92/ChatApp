@@ -50,9 +50,9 @@ class MainScreen(QMainWindow):
             name.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
             text=QLabel(message.get_message())
             text.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
-            text.setMaximumWidth(500)
             text.setWordWrap(True)
-            text.setMinimumHeight(text.sizeHint().height())
+            text.setMaximumWidth(480)
+            text.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
             
             message_layout.addWidget(name)
             message_layout.addWidget(text)
@@ -65,20 +65,13 @@ class MainScreen(QMainWindow):
 
 
         chat_layout.setAlignment(Qt.AlignmentFlag.AlignBottom)
-        
-        # Create scroll area for messages
-        scroll_area = QScrollArea()
-        scroll_area.setWidgetResizable(True)
-        scroll_area.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
-        scroll_area.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
-        chat_container = QWidget()
-        chat_container.setLayout(chat_layout)
-        scroll_area.setWidget(chat_container)
-        
-        # Scroll to bottom
-        scroll_area.verticalScrollBar().setValue(scroll_area.verticalScrollBar().maximum())
-        
-        layout.addWidget(scroll_area)
+
+        chat_scroll_area=QScrollArea()
+        chat_widget=QWidget()
+        chat_widget.setLayout(chat_layout)
+        chat_scroll_area.setWidget(chat_widget)
+        layout.addWidget(chat_scroll_area)
+
 
         # self.red_value_slider=QSlider(Qt.Orientation.Horizontal)
         # self.red_value_slider.setRange(0,255)
