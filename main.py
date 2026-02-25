@@ -2,8 +2,17 @@ from PyQt6.QtCore import *
 from PyQt6.QtGui import *
 from PyQt6.QtWidgets import *
 
-stylesheet="""
+from message import Message
 
+stylesheet="""
+    QWidget {
+        background-color: rgb(50,50,100);
+        border-color: rgb(100,100,200);
+    }
+    QWidget#message {
+        border-style: outset;
+        border-width: 2px;
+    }
 """
 
 
@@ -13,7 +22,63 @@ class MainScreen(QMainWindow):
         self.setWindowTitle("Chat App")
 
 
-        layout=QHBoxLayout()
+        layout=QHBoxLayout()    #Main layout of the app
+
+        chat_layout=QVBoxLayout()   #Visual of the messages
+        message_list=[]     #List of all messages in current place
+
+        message_list.append(Message("Remie","haii!"))
+        message_list.append(Message("Remie","Ik ben ff de chat app aan het testen, of de UI ervan als ik specifiek moet zijn. Kijken of ie lange teksten enzo aan kan en hoeveel!"))
+        message_list.append(Message("Blahaj","Ook meerdere personen :3"))
+        message_list.append(Message("Remie","ja, dat ook. Nu nog ff wat meer berichtjes toevoegen om dat te testen"))
+        message_list.append(Message("Blahaj","Wat testen?"))
+        message_list.append(Message("Remie","Kijken of het scrollen werkt!"))
+        message_list.append(Message("Blahaj","Kan ik wat emojis toevoegen?"))
+        message_list.append(Message("Remie","Ja hoor, kijken wat ie doet"))
+        message_list.append(Message("Blahaj","🦈"))
+        message_list.append(Message("Remie","Hehe, haai"))
+        message_list.append(Message("Blahaj","De beste emoji!"))
+        message_list.append(Message("Remie","Dat zeker weten! "))
+
+        
+
+        for message in message_list:
+            container=QWidget(objectName="message")
+            container.setFixedWidth(500)
+            message_layout=QVBoxLayout()
+            name=QLabel(message.get_person())
+            name.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+            text=QLabel(message.get_message())
+            text.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+            text.setMaximumWidth(500)
+            text.setWordWrap(True)
+            text.setMinimumHeight(text.sizeHint().height())
+            
+            message_layout.addWidget(name)
+            message_layout.addWidget(text)
+            message_layout.setAlignment(Qt.AlignmentFlag.AlignLeft)
+            container.setLayout(message_layout)
+            chat_layout.addWidget(container)
+
+
+        
+
+
+        chat_layout.setAlignment(Qt.AlignmentFlag.AlignBottom)
+        
+        # Create scroll area for messages
+        scroll_area = QScrollArea()
+        scroll_area.setWidgetResizable(True)
+        scroll_area.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        scroll_area.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        chat_container = QWidget()
+        chat_container.setLayout(chat_layout)
+        scroll_area.setWidget(chat_container)
+        
+        # Scroll to bottom
+        scroll_area.verticalScrollBar().setValue(scroll_area.verticalScrollBar().maximum())
+        
+        layout.addWidget(scroll_area)
 
         # self.red_value_slider=QSlider(Qt.Orientation.Horizontal)
         # self.red_value_slider.setRange(0,255)
@@ -29,10 +94,11 @@ class MainScreen(QMainWindow):
         # self.color_output.clicked.connect(self.output_color)
         # layout.addWidget(self.color_output)
 
+
         container=QWidget()
         container.setLayout(layout)
         self.setCentralWidget(container)
-        self.setFixedSize(QSize(300,150))
+        #self.setFixedSize(QSize(300,150))
 
 
         
