@@ -44,14 +44,15 @@ class MainScreen(QMainWindow):
 
         for message in message_list:
             container=QWidget(objectName="message")
-            container.setFixedWidth(500)
+            container.setMinimumWidth(400)
+            container.setMaximumWidth(1000)
             message_layout=QVBoxLayout()
             name=QLabel(message.get_person())
             name.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
             text=QLabel(message.get_message())
             text.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
             text.setWordWrap(True)
-            text.setMaximumWidth(480)
+            text.setMinimumWidth(380)
             text.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
             
             message_layout.addWidget(name)
@@ -71,9 +72,9 @@ class MainScreen(QMainWindow):
         chat_widget.setLayout(chat_layout)
         chat_scroll_area.setWidget(chat_widget)
         chat_scroll_area.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
-
-
-
+        #chat_scroll_area.verticalScrollBar().setMaximum(999999)
+       
+            
         text_input_layout=QHBoxLayout()
         text_input=QTextEdit()
         text_input_send=QPushButton("Send Message!")
@@ -108,6 +109,7 @@ class MainScreen(QMainWindow):
         container=QWidget()
         container.setLayout(layout)
         self.setCentralWidget(container)
+        chat_scroll_area.verticalScrollBar().setValue(chat_scroll_area.verticalScrollBar().maximum()+1000)
         #self.setFixedSize(QSize(300,150))
 
 
